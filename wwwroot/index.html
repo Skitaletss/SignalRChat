@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат - SignalR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        .chat-container {
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+        .chat-box {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+        .message {
+            margin-bottom: 15px;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message .username {
+            font-weight: bold;
+            color: #667eea;
+            margin-right: 5px;
+        }
+        .message .time {
+            font-size: 0.8em;
+            color: #999;
+            margin-left: 5px;
+        }
+        .message .text {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 15px;
+            display: inline-block;
+            max-width: 70%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            word-wrap: break-word;
+        }
+        .input-area {
+            padding: 20px;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            border-top: 1px solid #eee;
+        }
+        .users-list {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: 600px;
+            padding: 20px;
+        }
+        .users-list h5 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .user-item {
+            padding: 10px;
+            margin-bottom: 5px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .user-item .online-indicator {
+            width: 10px;
+            height: 10px;
+            background: #28a745;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 90%;
+        }
+        .system-message {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <h3 class="text-center mb-4">Вітаємо в Чаті!</h3>
+            <div class="form-group mb-3">
+                <label for="usernameInput" class="form-label">Введіть ваше ім'я:</label>
+                <input type="text" class="form-control" id="usernameInput" placeholder="Ваше ім'я">
+            </div>
+            <button class="btn btn-primary w-100" id="joinBtn">Приєднатися</button>
+        </div>
+    </div>
+
+    <div class="container chat-container">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="chat-box">
+                    <div class="chat-header">
+                        <h4 class="mb-0">💬 Чат</h4>
+                        <small>Спілкуйтесь в реальному часі</small>
+                    </div>
+                    <div class="messages-container" id="messagesList">
+                    </div>
+                    <div class="input-area">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="messageInput" 
+                                   placeholder="Введіть повідомлення..." disabled>
+                            <button class="btn btn-primary" id="sendBtn" disabled>
+                                Відправити
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="users-list">
+                    <h5>👥 Користувачі онлайн (<span id="userCount">0</span>)</h5>
+                    <div id="usersList">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@7.0.0/dist/browser/signalr.min.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>
